@@ -8,6 +8,12 @@ if(qf){const own=['en','ms'].includes(d.documentElement.lang),wa=d.getElementByI
   em.href='mailto:hafiy.zainudin@lblgh.com?subject='+encodeURIComponent('Freight quote request'+(g('f')&&g('t')?': '+g('f')+' to '+g('t'):'')+(g('co')?' - '+g('co'):''))+'&body='+encodeURIComponent(txt.join('\r\n'))};
  qf.addEventListener('input',build);qf.addEventListener('change',build);qf.addEventListener('submit',e=>e.preventDefault());build();
  const mb=d.getElementById('mbar');if(mb)new IntersectionObserver(e=>mb.classList.toggle('off',e[0].isIntersecting),{rootMargin:'0px 0px -20% 0px'}).observe(qf)}
+// intro video: cover with one big play button, sound on because the visitor asked for it
+const vb=d.querySelector('.vbox'),vd=vb&&vb.querySelector('video');
+if(vd){const pb=vb.querySelector('.vplay'),go=()=>{vd.controls=true;vb.classList.add('on');vd.play().catch(()=>{})};pb.hidden=false;vd.controls=false;pb.addEventListener('click',()=>{go();vd.focus({preventScroll:true})});
+ vd.addEventListener('ended',()=>{if(d.fullscreenElement)d.exitFullscreen();vd.controls=false;vb.classList.remove('on');vd.load()});
+ q('.vlink').forEach(l=>l.addEventListener('click',e=>{e.preventDefault();const r=vb.getBoundingClientRect(),t=68,b=innerWidth<981?84:0;scrollBy({top:r.top-t-Math.max(12,(innerHeight-t-b-r.height)/2),behavior:calm?'instant':'smooth'});go()}));
+ let seen=false;new IntersectionObserver(e=>{const i=e[0].isIntersecting;if(i)seen=true;else if(seen&&!vd.paused&&!d.pictureInPictureElement){vd.pause();seen=false}}).observe(vb)}
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 q('.sec .sk,.sec h2,.sec .sub,.card,.why,.quote,.step,.inco-wrap,.clist li').forEach(e=>{const i=[...e.parentNode.children].indexOf(e);e.classList.add('rv');if(e.matches('.card'))e.style.setProperty('--n',i%4);io.observe(e)});
