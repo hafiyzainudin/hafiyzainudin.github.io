@@ -3,9 +3,9 @@
 const qf=d.getElementById('quote');
 if(qf){const own=['en','ms'].includes(d.documentElement.lang),wa=d.getElementById('waSend'),em=d.getElementById('emSend');
  const build=()=>{const L=[];q('label[data-k]',qf).forEach(l=>{const e=l.querySelector('input,select');let v=(e.value||'').trim();if(e.tagName==='SELECT'){const o=e.options[e.selectedIndex];v=o.hasAttribute('data-en')?(own?o.text:o.dataset.en):''}if(v){const k=own?[...l.querySelector('.lt').childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim().replace(/[?]$/,''):l.dataset.k;L.push(k+': '+v)}});
-  const head=[qf.dataset.intro];if(!own)head.push('(Freight quote request, '+qf.dataset.lang+' page)');const txt=head.concat('',L);
+  const head=[qf.dataset.intro];if(!own)head.push('(Logistics quote request, '+qf.dataset.lang+' page)');const txt=head.concat('',L);
   const g=n=>qf.elements[n].value.trim();wa.href='https://wa.me/60185705389?text='+encodeURIComponent(txt.join('\n'));
-  em.href='mailto:hafiy.zainudin@lblgh.com?subject='+encodeURIComponent('Freight quote request'+(g('f')&&g('t')?': '+g('f')+' to '+g('t'):'')+(g('co')?' - '+g('co'):''))+'&body='+encodeURIComponent(txt.join('\r\n'))};
+  em.href='mailto:hafiy.zainudin@lblgh.com?subject='+encodeURIComponent('Logistics quote request'+(g('f')&&g('t')?': '+g('f')+' to '+g('t'):'')+(g('co')?' - '+g('co'):''))+'&body='+encodeURIComponent(txt.join('\r\n'))};
  qf.addEventListener('input',build);qf.addEventListener('change',build);qf.addEventListener('submit',e=>e.preventDefault());build();
  const mb=d.getElementById('mbar');if(mb)new IntersectionObserver(e=>mb.classList.toggle('off',e[0].isIntersecting),{rootMargin:'0px 0px -20% 0px'}).observe(qf)}
 // intro video: cover with one big play button, sound on because the visitor asked for it
