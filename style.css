@@ -168,7 +168,7 @@ h1 img{width:100%;filter:drop-shadow(0 22px 26px rgba(2,3,40,.5))}
 .panel{flex:0 0 300px;margin:0;scroll-snap-align:center;position:relative;transform-style:preserve-3d}
 .panel .pin{transform:translateX(var(--tx,0)) rotateY(var(--ro,0deg)) scale(var(--sc,1));transition:transform .12s linear;will-change:transform}
 .panel img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px rgba(255,214,120,.4),0 34px 50px rgba(0,2,40,.62)}
-.panel figcaption{margin:20px auto 0;text-align:center;font:700 20px/1.2 var(--ui);color:var(--cream);width:270px;opacity:var(--op,1)}
+.panel figcaption{position:relative;z-index:2;margin:38px auto 0;text-align:center;font:700 20px/1.2 var(--ui);color:var(--cream);width:270px;opacity:var(--op,1)}
 :lang(ta) .panel figcaption{font-size:15px;line-height:1.5}
 .nav3{display:flex;justify-content:center;gap:14px}
 .nav3 button{width:54px;height:54px;border-radius:50%;border:2px solid var(--gold);background:rgba(6,7,42,.6);color:var(--gold);cursor:pointer;display:grid;place-items:center;transition:background .18s,color .18s}
