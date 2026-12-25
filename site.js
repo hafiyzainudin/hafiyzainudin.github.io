@@ -1,7 +1,16 @@
 (()=>{const d=document,q=(s,r=d)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches,rtl=d.documentElement.dir==='rtl';
+// quote form: one message for WhatsApp and email, in words Hafiy can read
+const qf=d.getElementById('quote');
+if(qf){const own=['en','ms'].includes(d.documentElement.lang),wa=d.getElementById('waSend'),em=d.getElementById('emSend');
+ const build=()=>{const L=[];q('label[data-k]',qf).forEach(l=>{const e=l.querySelector('input,select');let v=(e.value||'').trim();if(e.tagName==='SELECT'){const o=e.options[e.selectedIndex];v=o.hasAttribute('data-en')?(own?o.text:o.dataset.en):''}if(v){const k=own?[...l.querySelector('.lt').childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join('').trim().replace(/[?]$/,''):l.dataset.k;L.push(k+': '+v)}});
+  const head=[qf.dataset.intro];if(!own)head.push('(Freight quote request, '+qf.dataset.lang+' page)');const txt=head.concat('',L);
+  const g=n=>qf.elements[n].value.trim();wa.href='https://wa.me/60185705389?text='+encodeURIComponent(txt.join('\n'));
+  em.href='mailto:hafiy.zainudin@lblgh.com?subject='+encodeURIComponent('Freight quote request'+(g('f')&&g('t')?': '+g('f')+' to '+g('t'):'')+(g('co')?' - '+g('co'):''))+'&body='+encodeURIComponent(txt.join('\r\n'))};
+ qf.addEventListener('input',build);qf.addEventListener('change',build);qf.addEventListener('submit',e=>e.preventDefault());build();
+ const mb=d.getElementById('mbar');if(mb)new IntersectionObserver(e=>mb.classList.toggle('off',e[0].isIntersecting),{rootMargin:'0px 0px -20% 0px'}).observe(qf)}
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-q('.sec .sk,.sec h2,.sec .sub,.card,.why,.quote,.step,.dna,.box,.inco-wrap,.quote-f,.clist li').forEach(e=>{if(e.closest('.box')&&!e.classList.contains('box'))return;const i=[...e.parentNode.children].indexOf(e);e.classList.add('rv');if(e.matches('.card'))e.style.setProperty('--n',i%4);io.observe(e)});
+q('.sec .sk,.sec h2,.sec .sub,.card,.why,.quote,.step,.inco-wrap,.clist li').forEach(e=>{const i=[...e.parentNode.children].indexOf(e);e.classList.add('rv');if(e.matches('.card'))e.style.setProperty('--n',i%4);io.observe(e)});
 // cards lean toward the pointer
 if(!calm&&matchMedia('(hover:hover)').matches)q('.card').forEach(c=>{c.addEventListener('pointermove',v=>{const r=c.getBoundingClientRect();c.style.setProperty('--ry',((v.clientX-r.left)/r.width-.5)*18+'deg');c.style.setProperty('--rx',(.5-(v.clientY-r.top)/r.height)*14+'deg')});c.addEventListener('pointerleave',()=>{c.style.setProperty('--ry','0deg');c.style.setProperty('--rx','0deg')})});
 // poster wall
